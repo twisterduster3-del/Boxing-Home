@@ -1,109 +1,79 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d18">
-  <meta name="description" content="Boxing Home — treinamento de boxe em casa. Conheça os recursos e baixe a versão 6.2 para Android.">
-  <title>Boxing Home — Treine em casa</title>
-  <style>
-    :root{--bg:#070b13;--panel:#0d1524;--panel2:#111e33;--blue:#173d75;--blue2:#24569b;--text:#f4f7fc;--muted:#aab8cf;--line:#20304a}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(ellipse at 75% 0%,#14284a 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    header{position:sticky;top:0;z-index:5;background:#070b13eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
-    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{font-weight:900;letter-spacing:.08em;font-size:1.05rem}.brand span{color:#6ea6f5}
-    .links{display:flex;gap:24px;color:var(--muted);font-size:.92rem}.links a:hover{color:white}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--blue2),var(--blue));padding:14px 22px;border-radius:12px;font-weight:800;border:1px solid #4778ba;box-shadow:0 10px 30px #102e5b66;transition:.2s}
-    .btn:hover{transform:translateY(-2px);filter:brightness(1.15)}.btn.secondary{background:#101b2d;border-color:var(--line);box-shadow:none}
-    .hero{padding:88px 0 76px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;min-height:570px}
-    .eyebrow{color:#83b4fa;text-transform:uppercase;letter-spacing:.18em;font-size:.76rem;font-weight:800}
-    h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.02;letter-spacing:-.05em;margin:16px 0}
-    h1 em{font-style:normal;color:#77aaf0}.lead{color:var(--muted);font-size:1.12rem;max-width:590px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 16px}.version{color:#8495af;font-size:.88rem}
-    .hero-art{min-height:360px;border:1px solid #29436a;border-radius:28px;background:linear-gradient(145deg,#172d4d,#0a111e 65%);position:relative;overflow:hidden;display:grid;place-items:center;padding:30px;box-shadow:0 30px 90px #0008}
-    .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #5687c655;border-radius:50%;width:320px;height:320px}
-    .hero-art:after{width:430px;height:430px}
-    .glove{font-size:clamp(7rem,18vw,12rem);filter:drop-shadow(0 18px 25px #0009);z-index:1}
-    .art-label{position:absolute;bottom:24px;left:26px;color:#b9c9e1;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;z-index:2}
-    section{padding:76px 0}.section-head{max-width:680px;margin-bottom:30px}h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:10px 0 14px;letter-spacing:-.035em}
-    .muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .card{background:linear-gradient(150deg,#111d30,#0b1220);border:1px solid var(--line);border-radius:18px;padding:24px;min-height:180px}
-    .icon{width:44px;height:44px;border-radius:13px;background:#173d7555;border:1px solid #315d94;display:grid;place-items:center;color:#9fc5ff;font-size:1.35rem;margin-bottom:18px}
-    .card h3{margin:0 0 8px;font-size:1.12rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
-    .feature{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:center;background:linear-gradient(135deg,#101d31,#0b111d);border:1px solid var(--line);border-radius:24px;padding:32px}
-    .feature-visual{min-height:240px;border-radius:18px;background:radial-gradient(circle at 50% 40%,#244d80,#0b1424 68%);display:grid;place-items:center;font-size:6rem}
-    .steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-    .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.step:before{counter-increment:step;content:"0" counter(step);display:block;color:#80b1f4;font-weight:900;font-size:1.25rem;margin-bottom:12px}
-    .faq{border-top:1px solid var(--line)}details{padding:18px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700}details p{color:var(--muted);margin-bottom:0}
-    .download{background:linear-gradient(135deg,#142c4d,#0b1423);border:1px solid #2b4c76;border-radius:26px;padding:42px;text-align:center}
-    footer{padding:30px 0;border-top:1px solid var(--line);color:#8292aa;font-size:.88rem}
-    @media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;padding:62px 0 48px;gap:28px}.hero-art{min-height:260px}.grid{grid-template-columns:1fr 1fr}.feature{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
-    @media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.grid,.steps{grid-template-columns:1fr}.download{padding:28px 18px}section{padding:56px 0}.actions .btn{width:100%}}
-  </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b14">
+<title>Boxing Home 3D — Sua sala virou ringue</title>
+<meta name="description" content="Boxing Home 6.2: fundamentos em 3D, rounds guiados, biblioteca, planos e progresso.">
+<style>
+:root{--bg:#07090f;--surface:#101722;--surface2:#141f30;--blue:#173d75;--blue2:#245a9b;--bright:#69a8ff;--white:#f4f6fa;--muted:#a5afbf;--line:#263346}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 34px));margin:auto}
+header{height:66px;position:sticky;top:0;z-index:10;background:#080c14ed;border-bottom:1px solid #1d2b40;backdrop-filter:blur(12px)}
+nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:15px;font-weight:950;letter-spacing:.09em}.logo b{color:var(--bright)}.logo small{font-size:10px;color:#8d9bb0;margin-left:3px}
+.navlinks{display:flex;gap:18px;color:#aab6c8;font-size:12px}.navlinks a:hover{color:white}
+.download{background:var(--blue2);border:1px solid #4a80bd;color:white;font-weight:900;font-size:11px;letter-spacing:.04em;padding:12px 15px;clip-path:polygon(0 0,100% 0,100% 78%,91% 100%,0 100%)}
+.hero{min-height:570px;padding:86px 0 70px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 86% 38%,#18365d66 0,transparent 48%)}
+.hero:after{content:"";position:absolute;width:430px;height:430px;border:1px solid #31517b55;border-radius:50%;right:-140px;top:80px;box-shadow:0 0 0 35px #19365a16,0 0 0 75px #19365a10;pointer-events:none}
+.kicker{font-size:10px;letter-spacing:.23em;font-weight:900;color:#80b7ff;text-transform:uppercase}
+h1,.display{font-family:Impact,"Arial Narrow",sans-serif;text-transform:uppercase;font-weight:900;letter-spacing:-.025em}
+h1{font-size:clamp(58px,12vw,116px);line-height:.82;margin:20px 0 22px;max-width:720px}
+h1 span{color:var(--bright);display:block}
+.hero p{max-width:570px;color:#aeb9c9;line-height:1.65;font-size:14px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.hero-actions a{padding:14px 18px;font-size:11px;font-weight:900;letter-spacing:.06em}
+.primary{background:var(--blue2);border:1px solid #4c80bd}.outline{border:1px solid #50627c;color:#d8e3f2}
+.micro{font-size:10px!important;color:#74849a!important;letter-spacing:.13em;text-transform:uppercase;margin-top:18px}
+section{padding:65px 0}.section-kicker{color:#80b7ff;font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+h2{font-family:Impact,"Arial Narrow",sans-serif;text-transform:uppercase;font-size:clamp(34px,7vw,58px);line-height:.94;margin:10px 0 15px;letter-spacing:-.01em}
+.intro{color:var(--muted);font-size:13px;line-height:1.7;max-width:620px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:28px}
+.card{position:relative;min-height:174px;padding:22px;background:linear-gradient(135deg,#111c2b,#0c121d);border:1px solid #26364d;overflow:hidden}
+.card .num{position:absolute;right:13px;top:-13px;font-family:Impact,sans-serif;font-size:84px;color:#ffffff0b}
+.card .tag{font-size:9px;letter-spacing:.18em;color:#7eaff0;font-weight:900;text-transform:uppercase}
+.card h3{font-family:Impact,"Arial Narrow",sans-serif;text-transform:uppercase;font-size:27px;line-height:1;margin:18px 0 8px}
+.card p{font-size:12px;line-height:1.6;color:#9eacbf;max-width:310px;margin:0}
+.card.featured{background:linear-gradient(125deg,#183b69,#10213a);border-color:#37649b}
+.showcase{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center}
+.mock{border:1px solid #2b3c55;background:linear-gradient(160deg,#17263b,#090e17);border-radius:22px;padding:17px;box-shadow:0 22px 65px #0008}
+.mock-top{display:flex;justify-content:space-between;color:#9eafc8;font-size:10px;border-bottom:1px solid #31425a;padding-bottom:12px}
+.mock-title{font-family:Impact,sans-serif;font-size:30px;margin:20px 0 12px}
+.mock-item{padding:13px;margin-top:9px;background:#14233a;border:1px solid #2b4770;border-radius:7px;font-size:11px}
+.mock-item b{display:block;color:#dceaff;margin-bottom:4px}.mock-item span{color:#9bacc4}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}.pills span{font-size:9px;padding:7px 9px;border:1px solid #344a68;color:#b5c6de;border-radius:3px}
+.progress-band{background:linear-gradient(120deg,#122746,#0b1422);border-top:1px solid #29486e;border-bottom:1px solid #29486e;text-align:center;padding:56px 18px}
+.progress-band .big{font-family:Impact,sans-serif;font-size:clamp(72px,15vw,120px);line-height:.9;color:#6baaff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}.step{border-top:2px solid #477cb8;padding:15px 12px;background:#0d1521}.step strong{font-family:Impact,sans-serif;text-transform:uppercase;font-size:20px}.step p{font-size:11px;color:#9eacbf;line-height:1.55}
+.faq{margin-top:25px;border-top:1px solid var(--line)}details{padding:17px 3px;border-bottom:1px solid var(--line)}summary{font-size:12px;font-weight:900;text-transform:uppercase;cursor:pointer;list-style:none}summary:after{content:"＋";float:right;color:#78adf2}details[open] summary:after{content:"−"}details p{font-size:12px;color:#a4b0c2;line-height:1.7;max-width:720px}
+.final{background:linear-gradient(135deg,#173d75,#0d1c32);text-align:center;padding:62px 20px}.final h2{font-size:clamp(38px,8vw,70px)}.final p{color:#c0d1e8;font-size:13px}.final a{display:inline-block;margin-top:15px;background:#070d18;color:white;padding:15px 24px;font-size:11px;font-weight:900;letter-spacing:.08em}
+footer{padding:24px 0;background:#060910;border-top:1px solid #1d2a3c;color:#75849a;font-size:10px}.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.legal{display:flex;gap:16px;flex-wrap:wrap}.legal a{color:#aabbd2}
+@media(max-width:700px){.navlinks{display:none}.hero{min-height:540px;padding:80px 0 55px}.cards{grid-template-columns:1fr}.card{min-height:150px}.showcase{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.hero:after{right:-260px;top:150px}.logo{font-size:13px}}
+@media(max-width:390px){.steps{grid-template-columns:1fr}.hero-actions a{width:100%;text-align:center}}
+</style></head>
 <body>
-<header><div class="wrap"><nav>
-  <a class="brand" href="#">BOXING <span>HOME</span></a>
-  <div class="links"><a href="#recursos">Recursos</a><a href="#fundamentos">Fundamentos 3D</a><a href="#instalar">Instalação</a><a href="#duvidas">Dúvidas</a></div>
-  <a class="btn" href="https://github.com/twisterduster3-del/Boxing-Home/releases/latest">BAIXAR APK</a>
-</nav></div></header>
+<header><div class="wrap"><nav><a class="logo" href="#">◉ BOXING <b>HOME</b><small>3D</small></a><div class="navlinks"><a href="#recursos">RECURSOS</a><a href="#app">O APP</a><a href="#instalar">INSTALAÇÃO</a><a href="#duvidas">DÚVIDAS</a></div><a class="download" href="https://github.com/twisterduster3-del/Boxing-Home/releases/latest">BAIXAR APK</a></nav></div></header>
 <main>
-  <div class="wrap hero">
-    <div>
-      <div class="eyebrow">Treinamento de boxe em casa</div>
-      <h1>SEU TREINO.<br><em>SUA EVOLUÇÃO.</em></h1>
-      <p class="lead">Conheça o Boxing Home: um aplicativo para organizar seus treinos, estudar fundamentos do boxe e acompanhar sua evolução — direto do celular.</p>
-      <div class="actions"><a class="btn" href="https://github.com/twisterduster3-del/Boxing-Home/releases/latest">⬇&nbsp; BAIXAR VERSÃO 6.2</a><a class="btn secondary" href="#recursos">CONHECER O APP</a></div>
-      <div class="version">Versão 6.2 · Android · Download pelo GitHub Releases</div>
-    </div>
-    <div class="hero-art"><div class="glove" aria-hidden="true">🥊</div><div class="art-label">DISCIPLINA · TÉCNICA · EVOLUÇÃO</div></div>
-  </div>
-
-  <section id="recursos"><div class="wrap">
-    <div class="section-head"><div class="eyebrow">Dentro do aplicativo</div><h2>Seu treinamento em um só lugar.</h2><p class="muted">Explore as áreas do Boxing Home e organize sua rotina de prática.</p></div>
-    <div class="grid">
-      <article class="card"><div class="icon">▤</div><h3>Biblioteca</h3><p>Consulte os conteúdos e movimentos disponíveis para seus estudos e treinos.</p></article>
-      <article class="card"><div class="icon">🥊</div><h3>Treinar</h3><p>Acesse sua área de treinamento e coloque o planejamento em prática.</p></article>
-      <article class="card"><div class="icon">▣</div><h3>Planos</h3><p>Organize sessões e acompanhe seus planos de treinamento.</p></article>
-      <article class="card"><div class="icon">↗</div><h3>Progresso</h3><p>Acompanhe seu histórico e observe sua consistência ao longo do tempo.</p></article>
-      <article class="card"><div class="icon">◷</div><h3>Condicionamento</h3><p>Trabalhe o preparo físico como parte da sua rotina de boxe.</p></article>
-      <article class="card"><div class="icon">⌖</div><h3>Metodologia</h3><p>Conheça diferentes escolas e abordagens de treinamento do boxe.</p></article>
-    </div>
-  </div></section>
-
-  <section id="fundamentos"><div class="wrap">
-    <div class="feature">
-      <div class="feature-visual" aria-hidden="true">🥊</div>
-      <div><div class="eyebrow">Recurso do aplicativo</div><h2>Fundamentos em 3D</h2><p class="muted">Estude os fundamentos do boxe com demonstrações visuais tridimensionais. Observe a execução dos movimentos e use o conteúdo como apoio ao seu aprendizado.</p><a class="btn secondary" href="https://github.com/twisterduster3-del/Boxing-Home">VER PROJETO NO GITHUB</a></div>
-    </div>
-  </div></section>
-
-  <section id="instalar"><div class="wrap">
-    <div class="section-head"><div class="eyebrow">Instalação no Android</div><h2>Comece em poucos passos.</h2><p class="muted">O download da versão disponível fica na página oficial de Releases do projeto.</p></div>
-    <div class="steps">
-      <div class="step"><strong>Abra o download</strong><p class="muted">Toque em “Baixar APK” para acessar a versão mais recente.</p></div>
-      <div class="step"><strong>Baixe o arquivo</strong><p class="muted">Na página Releases, selecione o arquivo APK da versão 6.2.</p></div>
-      <div class="step"><strong>Autorize se necessário</strong><p class="muted">O Android pode solicitar permissão para instalar apps dessa fonte. Confira a origem antes de permitir.</p></div>
-      <div class="step"><strong>Instale e abra</strong><p class="muted">Conclua a instalação e abra o Boxing Home.</p></div>
-    </div>
-  </div></section>
-
-  <section id="duvidas"><div class="wrap">
-    <div class="section-head"><div class="eyebrow">Ajuda</div><h2>Perguntas frequentes.</h2></div>
-    <div class="faq">
-      <details><summary>O Boxing Home é para Android?</summary><p>Esta página disponibiliza o APK para instalação em dispositivos Android.</p></details>
-      <details><summary>Como encontro o APK da versão 6.2?</summary><p>Toque em “Baixar APK” e procure o arquivo APK correspondente à versão 6.2 na página de Releases.</p></details>
-      <details><summary>Preciso de equipamentos para começar?</summary><p>As necessidades dependem do treino escolhido dentro do aplicativo. Confira as instruções de cada atividade e adapte a prática ao seu espaço e condição física.</p></details>
-      <details><summary>O que é Fundamentos em 3D?</summary><p>É a área de demonstrações tridimensionais dos fundamentos do boxe dentro do Boxing Home.</p></details>
-    </div>
-  </div></section>
-
-  <section><div class="wrap"><div class="download">
-    <div class="eyebrow">Boxing Home · Android</div><h2>Pronto para começar?</h2><p class="muted">Acesse o lançamento oficial e baixe o APK da versão 6.2.</p>
-    <a class="btn" href="https://github.com/twisterduster3-del/Boxing-Home/releases/latest">⬇&nbsp; BAIXAR BOXING HOME 6.2</a>
-  </div></div></section>
+<div class="hero"><div class="wrap"><div class="kicker">Treine em casa · Boxing Home 6.2</div><h1>SUA SALA<br>VIROU <span>RINGUE.</span></h1><p>O Boxing Home 6.2 mostra cada golpe em 3D. O cronômetro seus rounds e monta um plano que evolui com você. Sem academia, sem equipamento — só você e a vontade de lutar.</p><div class="hero-actions"><a class="primary" href="https://github.com/twisterduster3-del/Boxing-Home/releases/latest">↓ &nbsp; BAIXAR PARA ANDROID</a><a class="outline" href="#app">VER O APP</a></div><p class="micro">GRÁTIS · ANDROID · VERSÃO 6.2</p></div></div>
+<section id="recursos"><div class="wrap"><div class="section-kicker">Por dentro do Boxing Home</div><h2>TUDO QUE UM<br>TREINADOR FARIA.</h2><p class="intro">Do primeiro jab ao combate avançado: o Boxing Home reúne fundamentos, treino, controle e tempo em uma experiência para você evoluir no seu ritmo.</p>
+<div class="cards">
+<article class="card featured"><span class="num">01</span><div class="tag">Aprenda a técnica</div><h3>Fundamentos em 3D</h3><p>Gire, pause e assista em câmera lenta. Veja o movimento de todos os ângulos antes de executar.</p></article>
+<article class="card"><span class="num">02</span><div class="tag">Treine por rounds</div><h3>Rounds guiados</h3><p>Cronômetro de round e descanso com instruções por voz dizendo o próximo combate.</p></article>
+<article class="card"><span class="num">03</span><div class="tag">Consulte e evolua</div><h3>Biblioteca</h3><p>Golpes, defesas e esquivas organizados por nível.</p></article>
+<article class="card"><span class="num">04</span><div class="tag">Organize sua rotina</div><h3>Planos</h3><p>Programas de treino para iniciantes até avançados, com organização da sua semana.</p></article>
+<article class="card"><span class="num">05</span><div class="tag">Acompanhe sua jornada</div><h3>Progresso</h3><p>Golpes, tempo de treino e sequência de dias em gráficos claros.</p></article>
+<article class="card"><span class="num">06</span><div class="tag">Prepare o corpo</div><h3>Condicionamento</h3><p>Treinos físicos para desenvolver resistência e preparo para a prática do boxe.</p></article>
+</div></div></section>
+<section id="app"><div class="wrap showcase"><div><div class="section-kicker">Por dentro do app</div><h2>SEU TREINO.<br>SEU CONTROLE.</h2><p class="intro">Acesse as áreas do Boxing Home para estudar, treinar e acompanhar sua evolução. A navegação reúne as ferramentas principais em um só aplicativo.</p><div class="pills"><span>INÍCIO</span><span>TREINAR</span><span>BIBLIOTECA</span><span>FUNDAMENTOS 3D</span><span>PLANOS</span><span>PROGRESSO</span><span>CONDICIONAMENTO</span><span>METODOLOGIA</span></div></div>
+<div class="mock"><div class="mock-top"><b>BOXING HOME 6.2</b><span>SEU PAINEL</span></div><div class="mock-title">BEM-VINDO AO TREINO</div><div class="mock-item"><b>Treino de hoje</b><span>Organize sua próxima sessão.</span></div><div class="mock-item"><b>Fundamentos em 3D</b><span>Estude os movimentos e suas execuções.</span></div><div class="mock-item"><b>Planos de treinamento</b><span>Crie sua rotina e acompanhe o histórico.</span></div><div class="mock-item"><b>Seu progresso</b><span>Consistência, frequência e evolução.</span></div></div></div></section>
+<div class="progress-band"><div class="section-kicker">Sua evolução em foco</div><div class="big">06</div><h2>PROGRESSO</h2><p class="intro" style="margin:12px auto">Golpes por semana, tempo de ringue e treinos concluídos em gráficos claros.</p></div>
+<section id="instalar"><div class="wrap"><div class="section-kicker">Instalação</div><h2>BAIXE O APK.</h2><p class="intro">Toque em “Baixar para Android” para abrir a página oficial de lançamentos do Boxing Home.</p><div class="steps"><div class="step"><strong>01 · Baixe</strong><p>Abra a página de Releases e escolha o APK da versão 6.2.</p></div><div class="step"><strong>02 · Abra</strong><p>Quando terminar, toque na notificação do download ou abra o arquivo.</p></div><div class="step"><strong>03 · Permita</strong><p>Se o Android pedir, permita a instalação para essa fonte após conferir o arquivo.</p></div><div class="step"><strong>04 · Entre no ringue</strong><p>Conclua a instalação, abra o app e comece seu treino.</p></div></div></div></section>
+<section id="duvidas"><div class="wrap"><div class="section-kicker">Dúvidas frequentes</div><h2>ANTES DE ENTRAR<br>NO RINGUE.</h2><div class="faq">
+<details><summary>Preciso de saco de pancada ou luvas?</summary><p>Não. Todos os treinos funcionam com shadow boxing (boxe sem saco). Se você tiver saco ou luvas, pode usá-los para deixar o treino mais intenso.</p></details>
+<details><summary>Nunca lutei boxe. Consigo acompanhar?</summary><p>Sim. O plano Iniciante começa pela guarda e pelo jab, e as demonstrações em 3D mostram cada detalhe do movimento em câmera lenta.</p></details>
+<details><summary>O app é gratuito?</summary><p>O Boxing Home é distribuído por APK. Consulte a página oficial de Releases para obter a versão disponibilizada pelo projeto.</p></details>
+<details><summary>Funciona no iPhone?</summary><p>Esta publicação disponibiliza um APK para Android. APK não é compatível com iPhone.</p></details>
+<details><summary>Instalar um APK é seguro?</summary><p>Baixe somente pelo repositório oficial do Boxing Home e confira a versão e a origem do arquivo antes de instalar.</p></details>
+</div></div></section>
+<div class="final"><div class="section-kicker">Boxing Home 6.2</div><h2>O GONGO<br>JÁ TOCOU.</h2><p>Baixe o Boxing Home 6.2 e faça seu primeiro round hoje.</p><a href="https://github.com/twisterduster3-del/Boxing-Home/releases/latest">BAIXAR APK GRÁTIS</a></div>
 </main>
-<footer><div class="wrap">© 2026 Boxing Home · Projeto independente · <a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a> · <a href="https://github.com/twisterduster3-del/Boxing-Home">GitHub</a></div></footer>
+<footer><div class="wrap foot"><span>◉ BOXING HOME 3D · © 2026 · CRIADO POR DUARTE</span><div class="legal"><a href="privacidade.html">POLÍTICA DE PRIVACIDADE</a><a href="termos.html">TERMOS DE USO</a><a href="https://github.com/twisterduster3-del/Boxing-Home">GITHUB</a></div></div></footer>
 </body></html>
