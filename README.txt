@@ -1,20 +1,28 @@
-BOXING HOME — SITE 6.2 + DOCUMENTOS LEGAIS
+BOXING HOME 0.6.2 — SITE COMPLETO
 
-Arquivos:
-- index.html: página principal.
-- privacidade.html: minuta da Política de Privacidade.
-- termos.html: minuta dos Termos de Uso.
+ARQUIVOS
+- index.html: página principal responsiva, em preto e azul-marinho.
+- privacidade.html: política de privacidade-base para revisão.
+- termos.html: termos de uso-base para revisão.
 
-Os links legais já estão no rodapé da página principal.
+PUBLICAÇÃO NO GITHUB PAGES
+1. Extraia este ZIP.
+2. Abra o repositório https://github.com/twisterduster3-del/Boxing-Home
+3. Na branch main, substitua o index.html e adicione/substitua privacidade.html e termos.html na raiz.
+4. Faça Commit changes.
+5. Aguarde o GitHub Pages atualizar.
 
-ATENÇÃO ANTES DE PUBLICAR:
-1. As páginas legais são minutas, não aconselhamento jurídico.
-2. Substitua os campos [PREENCHER...] pelo nome/razão social do responsável e um e-mail de contato.
-3. Verifique no código da versão 6.2 se há analytics, crash reporting, anúncios, serviços externos, permissões ou transmissão de dados não descritos aqui.
-4. Confirme exatamente quais dados entram nos backups.
-5. A tela do app indica backup local AES-256-GCM/PBKDF2, opção de exportação sem senha e backup em nuvem opcional via POST JSON. O texto descreve esses recursos conforme a captura fornecida.
-6. O backup em nuvem deve usar HTTPS. A captura informa que o JSON não tem criptografia própria no envio; isso não significa que HTTPS esteja ausente ou presente.
-7. Publique as páginas no mesmo diretório do index.html no GitHub Pages.
+DOWNLOAD PELO SITE
+Todos os botões de download apontam diretamente para:
+https://github.com/twisterduster3-del/Boxing-Home/releases/latest/download/BoxingHome-0.6.2.apk
 
-GITHUB PAGES:
-No repositório, adicione os três arquivos à raiz. Depois abra Settings > Pages > Deploy from a branch > main > /(root) > Save.
+IMPORTANTE: para esse link direto funcionar, publique uma Release no GitHub com a tag v0.6.2 e anexe o APK com o nome EXATO:
+BoxingHome-0.6.2.apk
+
+Se o nome do arquivo anexado for diferente, ajuste o nome do asset na release ou altere todos os links no index.html para o nome exato do asset.
+
+CONTEÚDO
+A página apresenta os recursos descritos nas imagens e informações fornecidas: 79 fundamentos 3D; 18 estilos e escolas; 17 modos de treino; 20 exercícios avançados; 75 exercícios no catálogo; 40 movimentos de condicionamento; planos personalizados; progresso; backup.
+
+OBSERVAÇÃO
+Os painéis ilustrativos são mockups gráficos criados em HTML/CSS, não capturas reais do app. As páginas legais são modelos e precisam de revisão factual/jurídica e preenchimento do nome e e-mail de contato do responsável antes da publicação.
