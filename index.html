@@ -32,12 +32,19 @@ section{padding:82px 0;border-bottom:1px solid #1e2c40}.section-head{max-width:7
 footer{padding:28px 0;background:#05080e;color:#8291a7;font-size:10px}.foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.legal{display:flex;gap:18px;flex-wrap:wrap}.legal a{color:#b7c5d8}.legal a:hover{color:white}
 @media(max-width:760px){.links{display:none}.hero{min-height:570px}.hero-inner{padding:78px 0}.grid{grid-template-columns:1fr}.feature.wide{grid-column:auto}.two-col{grid-template-columns:1fr;gap:28px}.style-list{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr 1fr}}
 @media(max-width:420px){.wrap{width:calc(100% - 28px)}.brand{font-size:12px}.btn{padding:12px 13px;font-size:10px}.actions .btn{width:100%}.style-list,.steps{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:15px 5px}.stat span{font-size:8px}}
+
+.screenshots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.screenshot{margin:0;min-width:0;background:#0d1522;border:1px solid #293b53;padding:10px;overflow:hidden}
+.screenshot img{display:block;width:100%;height:auto;aspect-ratio:720/1640;object-fit:cover;object-position:top;border-radius:4px}
+.screenshot figcaption{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#c5d5e9;padding:12px 3px 4px}
+@media(max-width:760px){.screenshots{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media(max-width:420px){.screenshots{gap:8px}.screenshot{padding:6px}.screenshot figcaption{font-size:9px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
 <a class="brand" href="#top">◉ BOXING <span>HOME</span><small>3D</small></a>
-<div class="links"><a href="#fundamentos">FUNDAMENTOS 3D</a><a href="#estilos">ESTILOS</a><a href="#treinos">TREINOS</a><a href="#progresso">PROGRESSO</a></div>
+<div class="links"><a href="#fundamentos">FUNDAMENTOS 3D</a><a href="#estilos">ESTILOS</a><a href="#treinos">TREINOS</a><a href="#progresso">PROGRESSO</a><a href="#telas">TELAS DO APP</a></div>
 <a class="btn" href="https://github.com/twisterduster3-del/Boxing-Home/releases/latest/download/BoxingHome-0.6.2.apk">↓ BAIXAR APK</a>
 </nav></div></header>
 <main id="top">
@@ -93,7 +100,18 @@ footer{padding:28px 0;background:#05080e;color:#8291a7;font-size:10px}.foot{disp
 <p class="fine">ANDROID · APK · VERSÃO 0.6.2 · CRIADO POR DUARTE</p>
 </div></section>
 
-<section id="duvidas"><div class="wrap"><div class="eyebrow">PERGUNTAS FREQUENTES</div><h2>ANTES DO<br><span class="blue">PRIMEIRO ROUND.</span></h2><div class="faq">
+
+<section id="telas"><div class="wrap"><div class="section-head"><div class="eyebrow">GALERIA · BOXING HOME</div><h2>VEJA O APP.<br><span class="blue">POR DENTRO.</span></h2><p>Confira algumas telas reais do Boxing Home: fundamentos em 3D, metodologia, planos de treino e acompanhamento da evolução.</p></div>
+<div class="screenshots">
+<figure class="screenshot"><img src="imagens/fundamentos-3d.png" alt="Tela de fundamentos de boxe em 3D" loading="lazy"><figcaption>Fundamentos em 3D</figcaption></figure>
+<figure class="screenshot"><img src="imagens/planos-de-treino.png" alt="Tela de planos e sugestões de treino" loading="lazy"><figcaption>Planos de treino</figcaption></figure>
+<figure class="screenshot"><img src="imagens/progresso-atleta.png" alt="Tela de progresso e estatísticas do atleta" loading="lazy"><figcaption>Progresso do atleta</figcaption></figure>
+<figure class="screenshot"><img src="imagens/metodologia-boxe.png" alt="Tela de metodologia e estilos de boxe" loading="lazy"><figcaption>Metodologia do boxe</figcaption></figure>
+<figure class="screenshot"><img src="imagens/montar-treino.png" alt="Tela para montar um treino personalizado" loading="lazy"><figcaption>Monte seu treino</figcaption></figure>
+<figure class="screenshot"><img src="imagens/evolucao-xp.png" alt="Tela de evolução e XP" loading="lazy"><figcaption>Evolução e XP</figcaption></figure>
+<figure class="screenshot"><img src="imagens/estilos-de-treino.png" alt="Tela de estilos e formatos de treino" loading="lazy"><figcaption>Estilos de treino</figcaption></figure>
+</div></div></section>
+\n<section id="duvidas"><div class="wrap"><div class="eyebrow">PERGUNTAS FREQUENTES</div><h2>ANTES DO<br><span class="blue">PRIMEIRO ROUND.</span></h2><div class="faq">
 <details><summary>O Boxing Home é para Android?</summary><p>Sim. Esta publicação oferece um arquivo APK para dispositivos Android. APK não é compatível com iPhone.</p></details>
 <details><summary>O aplicativo ensina fundamentos de boxe?</summary><p>Sim. A versão 0.6.2 inclui 79 fundamentos com animações 3D e explicações para estudo.</p></details>
 <details><summary>Quais estilos posso estudar?</summary><p>A aba Metodologia reúne 18 estilos e escolas. O aplicativo também oferece 17 modos de treino novos.</p></details>
