@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://twisterduster3-del.github.io/Boxing-Home/sitemap.xml
