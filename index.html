@@ -272,5 +272,32 @@ supabaseClient.rpc('increment_site_views')
     }
   });
 </script>
+
+<script>
+async function compartilharSite() {
+  const link = 'https://twisterduster3-del.github.io/Boxing-Home/';
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: 'Boxing Home',
+        text: 'Conheça o Boxing Home!',
+        url: link
+      });
+    } catch (erro) {
+      if (erro.name !== 'AbortError') {
+        console.error('Erro ao compartilhar:', erro);
+      }
+    }
+  } else {
+    try {
+      await navigator.clipboard.writeText(link);
+      alert('Link do Boxing Home copiado!');
+    } catch (erro) {
+      prompt('Copie o link do Boxing Home:', link);
+    }
+  }
+}
+</script>
 </body>
 </html>
