@@ -189,6 +189,17 @@ footer{padding:28px 0;background:#05080e;color:#8291a7;font-size:10px}.foot{disp
   targets.forEach(el => observer.observe(el));
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://kgzmohhievsefoznsypp.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_ZLlWRWY0NLJGOLXSrmtkeg_IxCySPBk';
 
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+supabaseClient.rpc('increment_site_views');
+</script>
 </body>
 </html>
