@@ -198,8 +198,14 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-
-supabaseClient.rpc('increment_site_views');
+supabaseClient.rpc('increment_site_views')
+  .then(({ data, error }) => {
+    if (error) {
+      console.error('Erro ao registrar visualização:', error);
+    } else {
+      console.log('Visualização registrada com sucesso!');
+    }
+  });
 </script>
 </body>
 </html>
