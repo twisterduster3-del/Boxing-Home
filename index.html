@@ -169,8 +169,29 @@ footer{padding:28px 0;background:#05080e;color:#8291a7;font-size:10px}.foot{disp
 <details><summary>O app substitui um treinador ou avaliação médica?</summary><p>Não. O conteúdo é uma ferramenta de estudo e organização de treino. Pratique com segurança, respeite seus limites e procure orientação profissional quando necessário.</p></details>
 </div></div></section>
 
-<div class="download-band"><div class="eyebrow">BOXING HOME 0.6.2 · CRIADO POR DUARTE</div><h2>O SEU PRÓXIMO<br>ROUND COMEÇA AQUI.</h2><p>Estude os fundamentos. Descubra estilos. Organize seus treinos. Acompanhe sua evolução.</p><a class="btn" href="https://github.com/twisterduster3-del/Boxing-Home/releases/latest/download/BoxingHome-0.6.2.apk">↓ BAIXAR BOXING HOME 0.6.2</a></div>
+<div class="download-band"><div class="eyebrow">BOXING HOME 0.6.2 · CRIADO POR DUARTE</div><h2>O SEU PRÓXIMO<br>ROUND COMEÇA AQUI.</h2><p>Estude os fundamentos. Descubra estilos. Organize seus treinos. Acompanhe sua evolução.</p><a class="btn" href="https://github.com/twisterduster3-del/Boxing-Home/releases/latest/download/BoxingHome-0.6.2.apk" onclick="registrarDownload()">↓ BAIXAR BOXING HOME 0.6.2</a></div>
 </main>
+<section id="estatisticas-site" style="padding:32px 0;background:#070b13;border-top:1px solid #26364c">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:22px">
+      <div class="eyebrow">BOXING HOME · COMUNIDADE</div>
+      <h2 style="font-size:clamp(28px,5vw,42px);margin:10px 0">NOSSA MARCA</h2>
+      <p style="color:#aab6c8;font-size:12px">Acompanhe as visitas e os downloads do site.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:650px;margin:auto">
+      <div style="padding:24px 12px;text-align:center;background:linear-gradient(145deg,#111d2d,#0b121d);border:1px solid #365f8d;border-radius:12px">
+        <div style="font-size:28px">👁️</div>
+        <strong id="total-visualizacoes" style="display:block;font-size:clamp(30px,6vw,46px);color:#72b5ff">—</strong>
+        <span style="font-size:10px;letter-spacing:.1em;color:#aab6c8">VISUALIZAÇÕES</span>
+      </div>
+      <div style="padding:24px 12px;text-align:center;background:linear-gradient(145deg,#111d2d,#0b121d);border:1px solid #365f8d;border-radius:12px">
+        <div style="font-size:28px">⬇️</div>
+        <strong id="total-downloads" style="display:block;font-size:clamp(30px,6vw,46px);color:#72b5ff">—</strong>
+        <span style="font-size:10px;letter-spacing:.1em;color:#aab6c8">DOWNLOADS</span>
+      </div>
+    </div>
+  </div>
+</section>
 <footer><div class="wrap foot"><div>◉ BOXING HOME 3D · © 2026 · CRIADO POR DUARTE</div><div class="legal"><a href="privacidade.html">POLÍTICA DE PRIVACIDADE</a><a href="termos.html">TERMOS DE USO</a><a href="https://github.com/twisterduster3-del/Boxing-Home">REPOSITÓRIO OFICIAL</a></div></div></footer>
 
 <script>
@@ -198,6 +219,38 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+async function atualizarEstatisticas() {
+  const { data, error } = await supabaseClient
+    .from('site_stats')
+    .select('views, downloads')
+    .eq('id', 1)
+    .maybeSingle();
+
+  if (error || !data) {
+    console.error('Erro ao carregar estatísticas:', error);
+    return;
+  }
+
+  document.getElementById('total-visualizacoes').textContent =
+    Number(data.views || 0).toLocaleString('pt-BR');
+
+  document.getElementById('total-downloads').textContent =
+    Number(data.downloads || 0).toLocaleString('pt-BR');
+}
+
+atualizarEstatisticas();
+
+function registrarDownload() {
+  supabaseClient.rpc('increment_site_downloads')
+    .then(({ error }) => {
+      if (error) {
+        console.error('Erro ao registrar download:', error);
+      } else {
+        atualizarEstatisticas();
+      }
+    });
+}
 supabaseClient.rpc('increment_site_views')
   .then(({ data, error }) => {
     if (error) {
