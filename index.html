@@ -299,5 +299,113 @@ async function compartilharSite() {
   }
 }
 </script>
+<section id="area-comentarios" class="wrap" style="margin:40px auto;padding:20px;background:#111;color:#fff;border-radius:12px;">
+  <h2>🥊 Comentários da comunidade</h2>
+  <p>Deixe sua opinião sobre o Boxing Home.</p>
+
+  <form id="form-comentarios">
+    <label for="nome-comentario">Seu nome</label>
+    <input id="nome-comentario" type="text" maxlength="40" required
+      placeholder="Digite seu nome"
+      style="display:block;width:100%;padding:12px;margin:8px 0 16px;box-sizing:border-box;">
+
+    <label for="texto-comentario">Seu comentário</label>
+    <textarea id="texto-comentario" maxlength="1000" required
+      placeholder="Escreva seu comentário..."
+      style="display:block;width:100%;min-height:100px;padding:12px;margin:8px 0 16px;box-sizing:border-box;"></textarea>
+
+    <button class="btn" type="submit" id="publicar-comentario">
+      Publicar comentário
+    </button>
+    <p id="mensagem-comentarios" role="status"></p>
+  </form>
+
+  <div id="lista-comentarios" aria-live="polite">
+    Carregando comentários...
+  </div>
+</section>
+
+<script>
+(function () {
+  const formulario = document.getElementById('form-comentarios');
+  const lista = document.getElementById('lista-comentarios');
+  const mensagem = document.getElementById('mensagem-comentarios');
+  const botao = document.getElementById('publicar-comentario');
+
+  async function carregarComentarios() {
+    lista.textContent = 'Carregando comentários...';
+
+    const { data, error } = await supabaseClient
+      .from('comentarios')
+      .select('id, nome, comentario, created_at')
+      .order('created_at', { ascending: false })
+      .limit(50);
+
+    if (error) {
+      lista.textContent = 'Não foi possível carregar os comentários.';
+      console.error(error);
+      return;
+    }
+
+    lista.replaceChildren();
+
+    if (!data || data.length === 0) {
+      lista.textContent = 'Ainda não há comentários. Seja o primeiro!';
+      return;
+    }
+
+    data.forEach(function (item) {
+      const caixa = document.createElement('article');
+      caixa.style.cssText = 'padding:12px 0;border-bottom:1px solid #444;';
+
+      const nome = document.createElement('strong');
+      nome.textContent = item.nome;
+
+      const texto = document.createElement('p');
+      texto.textContent = item.comentario;
+      texto.style.whiteSpace = 'pre-wrap';
+
+      const dataHora = document.createElement('small');
+      dataHora.textContent = new Date(item.created_at).toLocaleString('pt-BR');
+
+      caixa.append(nome, texto, dataHora);
+      lista.appendChild(caixa);
+    });
+  }
+
+  formulario.addEventListener('submit', async function (evento) {
+    evento.preventDefault();
+
+    const nome = document.getElementById('nome-comentario').value.trim();
+    const comentario = document.getElementById('texto-comentario').value.trim();
+
+    if (nome.length < 2 || comentario.length < 2) {
+      mensagem.textContent = 'Digite um nome e um comentário com pelo menos 2 caracteres.';
+      return;
+    }
+
+    botao.disabled = true;
+    mensagem.textContent = 'Publicando...';
+
+    const { error } = await supabaseClient
+      .from('comentarios')
+      .insert([{ nome: nome, comentario: comentario }]);
+
+    botao.disabled = false;
+
+    if (error) {
+      mensagem.textContent = 'Não foi possível publicar. Tente novamente.';
+      console.error(error);
+      return;
+    }
+
+    formulario.reset();
+    mensagem.textContent = 'Comentário publicado com sucesso!';
+    await carregarComentarios();
+  });
+
+  carregarComentarios();
+})();
+</script>
 </body>
 </html>
